@@ -1,16 +1,27 @@
-name: Build APK
+name: Neural-AI-APK
 on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          ls -la
+          unzip -o "Neural_AI_Flutter_Starter_v2 (2).zip" -d project
+          ls -R project | head -n 100
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.22.0'
-      - run: flutter pub get
-      - run: flutter build apk --release
+      - name: Get packages and Build
+        run: |
+          cd project
+          cd */
+          flutter pub get
+          flutter build apk --release
+      - name: Find APK
+        run: find project -name "*.apk" -type f
       - uses: actions/upload-artifact@v4
         with:
           name: Neural-AI-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: project/**/build/app/outputs/flutter-apk/app-release.apk
